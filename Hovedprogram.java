@@ -24,21 +24,32 @@ class Hovedprogram {
             scanner = new Scanner(new File(filnavn));
         } catch(FileNotFoundException e) {
             System.out.println("\nFilen ble dessverre ikke funnet.\n");
+            return;
         }
 
+        boolean forStorForespoersel = false;
         while(scanner.hasNextLine()) {
-            String linje = scanner.nextLine();
-            String[] deler = linje.split(" ");
+            String linje = scanner.nextLine().trim();
+            if (linje.isEmpty()) {
+                continue;
+            }
+            String[] deler = linje.split("\\s+");
 
-            int antNoder = Integer.parseInt(deler[0]);
-            int prosPerNode = Integer.parseInt(deler[1]);
-            int minnePerNode = Integer.parseInt(deler[2]);
+            int antNoder, prosPerNode, minnePerNode;
+            try {
+                antNoder = Integer.parseInt(deler[0]);
+                prosPerNode = Integer.parseInt(deler[1]);
+                minnePerNode = Integer.parseInt(deler[2]);
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                System.out.println("\nUgyldig linje hoppet over: \"" + linje + "\"");
+                continue;
+            }
 
+            // Hopper over linjer som overstiger maks, men leser videre
             if(prosPerNode > maksPros || minnePerNode > maksMinne) {
-                skrivFeilmelding();
-                scanner.close();
-                return; 
-            } 
+                forStorForespoersel = true;
+                continue;
+            }
 
             for (int i = 0; i < antNoder; i++) {
                 Node node = new Node(prosPerNode, minnePerNode);
@@ -46,22 +57,20 @@ class Hovedprogram {
             }
         }
         scanner.close();
+        if (forStorForespoersel) {
+            skrivFeilmelding();
+        }
     }
 
     private static void skrivFeilmelding() {
-        String feilmelding1 = "\nNodene har mindre minneplass eller ";
-        String feilmelding2 = "mindre prosessorplass enn forespurt.";
-        String feilmelding3 = "Maksminne per node: " + maksMinne + " GB og ";
-        String feilmelding4 = "maks antall prosessorer per node: " + maksPros +".";
-        String feilmelding = feilmelding1 + feilmelding2;
-        System.out.println(feilmelding);
-        feilmelding = feilmelding3 + feilmelding4;
-        System.out.println(feilmelding);
+        System.out.println("\nForespurt minne eller antall prosessorer per node overstiger maks.");
+        System.out.println("Maksminne per node: " + maksMinne + " GB og "
+                + "maks antall prosessorer per node: " + maksPros + ".");
         System.out.println("Derfor ble ikke alle noder opprettet. Foelgende ble opprettet:");
     }
 
     private static void skrivStatusMelding() {
-        if (dataklynge.antRack() > 1) {
+        if (dataklynge.antRack() > 0) {
             String nodeMelding = "Noder med minst ";
             System.out.println();
             System.out.println(nodeMelding + " 128 GB: " + dataklynge.noderMedNokMinne(128));

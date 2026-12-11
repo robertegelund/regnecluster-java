@@ -9,16 +9,16 @@ class Rack {
 
     // Sjekker om det er plass i racket eller ikke
     public boolean erLedigPlass() {
-        if (antNoderPlassert < noder.length) return true;
-        return false;
+        return antNoderPlassert < noder.length;
     }
     
-    // Plasserer en ny node inn i racket hvis plass
+    // Plasserer en ny node inn i racket, feiler hvis racket er fullt
     public void settInn(Node node) {
-        if ( erLedigPlass() ) {
-            noder[antNoderPlassert] = node;
-            antNoderPlassert++;
+        if ( !erLedigPlass() ) {
+            throw new IllegalStateException("Racket er fullt");
         }
+        noder[antNoderPlassert] = node;
+        antNoderPlassert++;
     }
 
     // Beregner og returnerer totalt antall prosessorer i nodene i et rack

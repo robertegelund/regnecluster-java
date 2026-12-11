@@ -18,12 +18,10 @@ class Dataklynge {
 
     // Plasserer en node i et rack med ledig plass, eller i et nytt
     public void settInnNode(Node node) {
-        if (racks.size() > 1) {
-            for (Rack rack : racks) {
-                if ( rack.erLedigPlass() ) {
-                    rack.settInn(node);
-                    return;
-                }
+        for (Rack rack : racks) {
+            if ( rack.erLedigPlass() ) {
+                rack.settInn(node);
+                return;
             }
         }
         opprettRackMedNode(node);
