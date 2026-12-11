@@ -24,6 +24,7 @@ class Hovedprogram {
             scanner = new Scanner(new File(filnavn));
         } catch(FileNotFoundException e) {
             System.out.println("\nFilen ble dessverre ikke funnet.\n");
+            return;
         }
 
         while(scanner.hasNextLine()) {
