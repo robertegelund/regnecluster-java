@@ -61,7 +61,7 @@ class Hovedprogram {
     }
 
     private static void skrivStatusMelding() {
-        if (dataklynge.antRack() > 1) {
+        if (dataklynge.antRack() > 0) {
             String nodeMelding = "Noder med minst ";
             System.out.println();
             System.out.println(nodeMelding + " 128 GB: " + dataklynge.noderMedNokMinne(128));
