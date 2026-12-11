@@ -9,8 +9,7 @@ class Rack {
 
     // Sjekker om det er plass i racket eller ikke
     public boolean erLedigPlass() {
-        if (antNoderPlassert < noder.length) return true;
-        return false;
+        return antNoderPlassert < noder.length;
     }
     
     // Plasserer en ny node inn i racket hvis plass
