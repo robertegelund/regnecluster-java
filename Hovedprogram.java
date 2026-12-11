@@ -27,6 +27,7 @@ class Hovedprogram {
             return;
         }
 
+        boolean forStorForespoersel = false;
         while(scanner.hasNextLine()) {
             String linje = scanner.nextLine();
             String[] deler = linje.split(" ");
@@ -35,11 +36,11 @@ class Hovedprogram {
             int prosPerNode = Integer.parseInt(deler[1]);
             int minnePerNode = Integer.parseInt(deler[2]);
 
+            // Hopper over linjer som overstiger maks, men leser videre
             if(prosPerNode > maksPros || minnePerNode > maksMinne) {
-                skrivFeilmelding();
-                scanner.close();
-                return; 
-            } 
+                forStorForespoersel = true;
+                continue;
+            }
 
             for (int i = 0; i < antNoder; i++) {
                 Node node = new Node(prosPerNode, minnePerNode);
@@ -47,6 +48,9 @@ class Hovedprogram {
             }
         }
         scanner.close();
+        if (forStorForespoersel) {
+            skrivFeilmelding();
+        }
     }
 
     private static void skrivFeilmelding() {
