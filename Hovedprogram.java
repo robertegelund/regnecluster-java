@@ -63,14 +63,9 @@ class Hovedprogram {
     }
 
     private static void skrivFeilmelding() {
-        String feilmelding1 = "\nNodene har mindre minneplass eller ";
-        String feilmelding2 = "mindre prosessorplass enn forespurt.";
-        String feilmelding3 = "Maksminne per node: " + maksMinne + " GB og ";
-        String feilmelding4 = "maks antall prosessorer per node: " + maksPros +".";
-        String feilmelding = feilmelding1 + feilmelding2;
-        System.out.println(feilmelding);
-        feilmelding = feilmelding3 + feilmelding4;
-        System.out.println(feilmelding);
+        System.out.println("\nForespurt minne eller antall prosessorer per node overstiger maks.");
+        System.out.println("Maksminne per node: " + maksMinne + " GB og "
+                + "maks antall prosessorer per node: " + maksPros + ".");
         System.out.println("Derfor ble ikke alle noder opprettet. Foelgende ble opprettet:");
     }
 
