@@ -29,12 +29,21 @@ class Hovedprogram {
 
         boolean forStorForespoersel = false;
         while(scanner.hasNextLine()) {
-            String linje = scanner.nextLine();
-            String[] deler = linje.split(" ");
+            String linje = scanner.nextLine().trim();
+            if (linje.isEmpty()) {
+                continue;
+            }
+            String[] deler = linje.split("\\s+");
 
-            int antNoder = Integer.parseInt(deler[0]);
-            int prosPerNode = Integer.parseInt(deler[1]);
-            int minnePerNode = Integer.parseInt(deler[2]);
+            int antNoder, prosPerNode, minnePerNode;
+            try {
+                antNoder = Integer.parseInt(deler[0]);
+                prosPerNode = Integer.parseInt(deler[1]);
+                minnePerNode = Integer.parseInt(deler[2]);
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                System.out.println("\nUgyldig linje hoppet over: \"" + linje + "\"");
+                continue;
+            }
 
             // Hopper over linjer som overstiger maks, men leser videre
             if(prosPerNode > maksPros || minnePerNode > maksMinne) {
